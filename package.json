@@ -1,0 +1,37 @@
+{
+  "bin": {
+    "damoqles": "bin/damoqles.js"
+  },
+  "description": "Free gamma exposure (GEX) levels and CFTC COT positioning from the command line \u2014 Damoqles API client.",
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "README.md"
+  ],
+  "homepage": "https://www.damoqles.live/api",
+  "keywords": [
+    "gex",
+    "gamma-exposure",
+    "cot",
+    "commitments-of-traders",
+    "options",
+    "trading",
+    "api",
+    "mcp"
+  ],
+  "license": "MIT",
+  "name": "damoqles-cli",
+  "scripts": {
+    "test": "node --test"
+  },
+  "type": "module",
+  "version": "1.0.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Crusherbolt365/damoqles-cli.git"
+  },
+  "author": "Vidhan Gupta"
+}
