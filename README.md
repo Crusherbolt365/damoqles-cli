@@ -29,15 +29,15 @@ damoqles gex SPY                      # spot, gamma flip, put/call walls, signal
 damoqles gex NVDA --strikes           # include net gamma by strike
 damoqles gex SPY --expiration 2026-12-18
 damoqles gex --all                    # all supported tickers
-damoqles cot gold                     # positioning by category + Decision Lab score
+damoqles cot gold                     # positioning by category + stance
 damoqles cot sp500 --json             # machine-readable output
 damoqles cot --all
 damoqles tickers
 damoqles markets
 ```
 
-Supported GEX tickers: SPY, QQQ, NVDA, META, AMZN, ORCL (SPX returns SPY levels
-without conversion, noted in the output). COT markets include sp500, nasdaq,
+Supported GEX tickers: all 512 US universe tickers (S&P 500 + Nasdaq-100
+constituents plus SPY/QQQ benchmarks). COT markets include sp500, nasdaq,
 gold, silver, copper, crude-oil, natural-gas, 10y-treasury, 30y-treasury,
 dow-jones, corn, soybeans, wheat, and major FX pairs — run `damoqles markets`
 for the full list.
@@ -91,7 +91,7 @@ https://www.damoqles.live/api for docs and the OpenAPI spec.
 ## Data
 
 - GEX: dealer gamma exposure levels (gamma flip, call wall, put wall, net
-  gamma by strike) computed from live option chains for 19 US tickers.
+  gamma by strike) computed from live option chains for 512 US tickers (S&P 500 universe + SPY/QQQ). `gex --all` pages through the full universe (52 quota units).
 - COT: CFTC Commitments of Traders positioning for 19 futures markets,
   verified against CFTC's public Socrata API.
 

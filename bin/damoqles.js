@@ -5,13 +5,13 @@ import { spawn } from "node:child_process";
 import { ApiClientError, apiGet, GET_KEY_URL, resolveConfig, writeRc } from "../lib/client.js";
 import { formatCot, formatCotList, formatGex, formatGexList, formatMarkets, formatTickers } from "../lib/format.js";
 
-const VERSION = "1.0.0";
+const VERSION = "1.1.0";
 
 const HELP = `damoqles ${VERSION} — free GEX & COT data CLI
 
 Usage:
   damoqles gex <ticker> [--strikes] [--expiration YYYY-MM-DD] [--json]
-  damoqles gex --all [--json]
+  damoqles gex --all [--json]   All 512 tickers (paginated, 52 quota units)
   damoqles cot <market> [--json]
   damoqles cot --all [--json]
   damoqles tickers
@@ -97,9 +97,26 @@ async function main() {
   switch (command) {
     case "gex": {
       if (flags.all) {
-        const qs = flags.expiration ? `?expiration=${encodeURIComponent(flags.expiration)}` : "";
-        const { data } = await apiGet(`/v1/gex${qs}`, config);
-        print(data, formatGexList(data), flags.json);
+        if (flags.expiration) {
+          console.error("--expiration applies to a single ticker, not --all (list serves near-expiry live levels).");
+          process.exitCode = 1;
+          return;
+        }
+        // Full 512 universe via pagination (100/page, 1 quota unit/10).
+        const all = [];
+        let offset = 0;
+        let total = null;
+        let asOf = null;
+        for (;;) {
+          const { data } = await apiGet(`/v1/gex?limit=100&offset=${offset}`, config);
+          all.push(...(data.data || []));
+          total = data.total ?? total;
+          asOf = data.asOf ?? asOf;
+          if (data.nextOffset === null || data.nextOffset === undefined) break;
+          offset = data.nextOffset;
+        }
+        const payload = { data: all, count: all.length, total, asOf };
+        print(payload, formatGexList(payload), flags.json);
         return;
       }
       const ticker = (arg1 || "").trim();
